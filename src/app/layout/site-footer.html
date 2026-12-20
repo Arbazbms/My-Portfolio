@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ year }} {{ profile.name }}. Built with Angular.</p>
+    <ul class="social-list">
+      @for (link of profile.socials; track link.label) {
+        <li>
+          <a [href]="link.href" rel="noreferrer" target="_blank">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</footer>

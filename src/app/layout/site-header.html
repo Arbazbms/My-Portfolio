@@ -1,0 +1,26 @@
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" fragment="top" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">{{ profile.name }}</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="site-nav"
+      (click)="toggleMenu()"
+    >
+      <span class="sr-only">{{ menuOpen() ? 'Close menu' : 'Open menu' }}</span>
+      <span class="menu-bars" [class.is-open]="menuOpen()" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen()" aria-label="Primary">
+      @for (item of profile.nav; track item.fragment) {
+        <a routerLink="/" [fragment]="item.fragment" (click)="closeMenu()">{{ item.label }}</a>
+      }
+      <a class="nav-cta" routerLink="/" fragment="contact" (click)="closeMenu()">Let’s talk</a>
+    </nav>
+  </div>
+</header>

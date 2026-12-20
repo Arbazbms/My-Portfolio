@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#163042"/>
+      <stop offset="100%" stop-color="#0b1016"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#bg)"/>
+  <circle cx="240" cy="230" r="78" fill="#5ee0b5"/>
+  <text x="240" y="258" text-anchor="middle" font-family="Outfit, IBM Plex Sans, sans-serif" font-size="92" font-weight="700" fill="#06281d">A</text>
+  <text x="240" y="390" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="22" fill="#9aa8b5">Add your photo</text>
+  <text x="240" y="422" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="16" fill="#5ee0b5">public/portrait.jpg</text>
+</svg>

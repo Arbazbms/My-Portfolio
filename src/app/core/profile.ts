@@ -40,7 +40,7 @@ export const profile = {
   name: 'Arbaz',
   role: 'Software Engineer',
   location: 'India',
-  photo: '/portrait.svg',
+  photo: '/arbaz-portrait.jpg',
   email: 'hello@example.com',
   availability: 'Open to interesting product and platform work',
   headline: 'I build reliable software that feels considered.',

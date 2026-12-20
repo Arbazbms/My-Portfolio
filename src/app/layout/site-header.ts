@@ -1,6 +1,7 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { profile } from '../core/profile';
+import { ThemeService } from '../core/theme';
 
 @Component({
   selector: 'app-site-header',
@@ -9,6 +10,7 @@ import { profile } from '../core/profile';
 })
 export class SiteHeader {
   protected readonly profile = profile;
+  protected readonly themeService = inject(ThemeService);
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
 

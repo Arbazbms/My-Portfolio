@@ -9,10 +9,31 @@
   --accent-ink: #06281d;
   --danger: #ff8a8a;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --header-bg: rgba(11, 16, 22, 0.72);
+  --portrait-fade: rgba(11, 16, 22, 0.35);
+  --glow-a: rgba(94, 224, 181, 0.12);
+  --glow-b: rgba(122, 162, 255, 0.1);
   --radius: 18px;
   --header: 72px;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-display: 'Outfit', var(--font-sans);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f7fa;
+  --bg-elevated: #ffffff;
+  --line: rgba(15, 27, 42, 0.12);
+  --text: #0f1b2a;
+  --muted: #4a5a6a;
+  --accent: #0a7c5c;
+  --accent-ink: #ffffff;
+  --danger: #c62828;
+  --shadow: 0 18px 44px rgba(15, 27, 42, 0.1);
+  --header-bg: rgba(244, 247, 250, 0.8);
+  --portrait-fade: rgba(15, 27, 42, 0.18);
+  --glow-a: rgba(10, 124, 92, 0.1);
+  --glow-b: rgba(70, 110, 230, 0.1);
 }
 
 *,
@@ -29,8 +50,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(94, 224, 181, 0.12), transparent 55%),
-    radial-gradient(900px 400px at 90% 0%, rgba(122, 162, 255, 0.1), transparent 50%),
+    radial-gradient(1200px 500px at 10% -10%, var(--glow-a), transparent 55%),
+    radial-gradient(900px 400px at 90% 0%, var(--glow-b), transparent 50%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -109,7 +130,7 @@ code {
   top: 0;
   z-index: 10;
   backdrop-filter: blur(16px);
-  background: rgba(11, 16, 22, 0.72);
+  background: var(--header-bg);
   border-bottom: 1px solid transparent;
 }
 
@@ -143,6 +164,30 @@ code {
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--font-display);
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .site-nav {
@@ -307,7 +352,7 @@ code {
   position: absolute;
   inset: auto 0 0;
   height: 40%;
-  background: linear-gradient(transparent, rgba(11, 16, 22, 0.35));
+  background: linear-gradient(transparent, var(--portrait-fade));
   pointer-events: none;
 }
 
@@ -458,6 +503,8 @@ textarea {
 input:focus,
 textarea:focus,
 .btn:focus-visible,
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible,
 .site-nav a:focus-visible,
 .brand:focus-visible {
   outline: 2px solid var(--accent);
@@ -499,6 +546,10 @@ textarea:focus,
 
   .portrait {
     width: min(280px, 70%);
+  }
+
+  .header-end {
+    gap: 0.6rem;
   }
 
   .menu-toggle {

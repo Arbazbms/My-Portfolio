@@ -1,4 +1,8 @@
 <header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="scroll-progress" aria-hidden="true">
+    <span [style.transform]="'scaleX(' + progress() + ')'"></span>
+  </div>
+
   <div class="container header-inner">
     <a class="brand" routerLink="/" fragment="top" (click)="closeMenu()">
       <span class="brand-mark" aria-hidden="true">A</span>
@@ -8,10 +12,40 @@
     <div class="header-end">
       <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen()" aria-label="Primary">
         @for (item of profile.nav; track item.fragment) {
-          <a routerLink="/" [fragment]="item.fragment" (click)="closeMenu()">{{ item.label }}</a>
+          <a
+            routerLink="/"
+            [fragment]="item.fragment"
+            [class.is-active]="activeSection() === item.fragment"
+            [attr.aria-current]="activeSection() === item.fragment ? 'location' : null"
+            (click)="closeMenu()"
+            >{{ item.label }}</a
+          >
         }
-        <a class="nav-cta" routerLink="/" fragment="contact" (click)="closeMenu()">Let’s talk</a>
+        <a
+          class="nav-cta"
+          routerLink="/"
+          fragment="contact"
+          [class.is-active]="activeSection() === 'contact'"
+          [attr.aria-current]="activeSection() === 'contact' ? 'location' : null"
+          (click)="closeMenu()"
+          >Let’s talk</a
+        >
       </nav>
+
+      <button
+        class="palette-trigger"
+        type="button"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K"
+        aria-label="Open command palette"
+        title="Command palette (Ctrl+K)"
+        (click)="palette.open()"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.3-4.3" />
+        </svg>
+      </button>
 
       <button
         class="theme-toggle"

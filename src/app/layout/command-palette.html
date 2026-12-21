@@ -1,0 +1,55 @@
+@if (palette.isOpen()) {
+  <div class="palette-backdrop" (click)="palette.close()">
+    <div
+      class="palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      (click)="$event.stopPropagation()"
+    >
+      <input
+        #searchInput
+        class="palette-input"
+        type="text"
+        role="combobox"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Type a command or search…"
+        aria-label="Search commands"
+        aria-expanded="true"
+        aria-controls="palette-list"
+        [attr.aria-activedescendant]="results().length ? 'palette-option-' + activeIndex() : null"
+        [value]="query()"
+        (input)="onQuery($any($event.target).value)"
+        (keydown)="onInputKeydown($event)"
+      />
+
+      <ul id="palette-list" class="palette-list" role="listbox" aria-label="Commands">
+        @for (action of results(); track action.id; let i = $index) {
+          <li
+            class="palette-option"
+            role="option"
+            [id]="'palette-option-' + i"
+            [class.is-active]="i === activeIndex()"
+            [attr.aria-selected]="i === activeIndex()"
+            (click)="run(action)"
+            (mousemove)="activeIndex.set(i)"
+          >
+            <span>{{ action.label }}</span>
+            <span class="palette-group">{{ action.group }}</span>
+          </li>
+        } @empty {
+          <li class="palette-empty" role="presentation">No matching commands</li>
+        }
+      </ul>
+
+      <p class="sr-only" aria-live="polite">{{ results().length }} results</p>
+
+      <p class="palette-hint" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </p>
+    </div>
+  </div>
+}

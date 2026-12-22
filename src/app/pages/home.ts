@@ -5,15 +5,18 @@ import { ActivatedRoute } from '@angular/router';
 import { profile } from '../core/profile';
 import { Reveal } from '../core/reveal';
 import { Tilt } from '../core/tilt';
+import { SocialIcon } from '../layout/social-icon';
 
 @Component({
   selector: 'app-home',
-  imports: [ReactiveFormsModule, Reveal, Tilt],
+  imports: [ReactiveFormsModule, Reveal, Tilt, SocialIcon],
   templateUrl: './home.html',
 })
 export class Home {
   protected readonly profile = profile;
   protected readonly submitted = signal(false);
+  /** tel: link with spaces and punctuation stripped so phones can dial it. */
+  protected readonly phoneHref = `tel:${profile.phone.replace(/[^\d+]/g, '')}`;
   /** The role currently shown (and typed out) in the hero. */
   protected readonly typedRole = signal<string>(profile.roles[0] ?? '');
 

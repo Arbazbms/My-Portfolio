@@ -24,6 +24,12 @@
         (keydown)="onInputKeydown($event)"
       />
 
+      @if (palette.viaShortcut()) {
+        <p class="palette-secret" role="status">
+          You found it. You’re officially cooler than 99% of visitors.
+        </p>
+      }
+
       <ul id="palette-list" class="palette-list" role="listbox" aria-label="Commands">
         @for (action of results(); track action.id; let i = $index) {
           <li

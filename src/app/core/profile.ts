@@ -45,6 +45,8 @@ export const profile = {
   heroStill: '/hero-journey-still.jpg',
   roles: ['Angular developer', 'Backend tinkerer', 'UI perfectionist'],
   email: 'hello@example.com',
+  phone: '+91 00000 00000',
+  address: 'Your City, India',
   availability: 'Open to interesting product and platform work',
   headline: 'I build reliable software that feels considered.',
   summary:

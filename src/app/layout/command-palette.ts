@@ -92,7 +92,7 @@ export class CommandPalette {
   protected onDocumentKeydown(event: KeyboardEvent): void {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      this.palette.toggle();
+      this.palette.toggle(true);
       return;
     }
 

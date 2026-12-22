@@ -30,6 +30,15 @@
       </picture>
     </div>
   </figure>
+
+  <ul class="hero-taglines" aria-label="A few lines about how I work">
+    @for (line of profile.taglines; track line; let i = $index) {
+      <li class="tagline" appReveal [revealDelay]="i * 80">
+        <span class="tagline-num" aria-hidden="true">{{ i + 1 }}</span>
+        <span>{{ line }}</span>
+      </li>
+    }
+  </ul>
 </section>
 
 <section class="section" id="about" appReveal>

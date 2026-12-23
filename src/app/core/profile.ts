@@ -70,8 +70,8 @@ export const profile = {
     { label: 'Projects', fragment: 'work' },
   ] satisfies NavItem[],
   socials: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'GitHub', href: 'https://github.com/Arbazbms' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arbazbms/' },
     { label: 'Email', href: 'mailto:hello@example.com' },
   ] satisfies SocialLink[],
   skills: [

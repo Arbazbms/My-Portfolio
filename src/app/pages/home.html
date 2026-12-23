@@ -34,8 +34,7 @@
   <ul class="hero-taglines" aria-label="A few lines about how I work">
     @for (line of profile.taglines; track line; let i = $index) {
       <li class="tagline" appReveal [revealDelay]="i * 80">
-        <span class="tagline-num" aria-hidden="true">{{ i + 1 }}</span>
-        <span>{{ line }}</span>
+        {{ line }}
       </li>
     }
   </ul>
@@ -94,16 +93,32 @@
     <p class="eyebrow">Education</p>
     <h2>How I learned the craft.</h2>
   </div>
-  <ol class="timeline">
-    @for (item of profile.education; track item.school + item.period; let i = $index) {
-      <li class="timeline-item" appReveal [revealDelay]="i * 100">
-        <p class="period">{{ item.period }}</p>
-        <h3>{{ item.credential }}</h3>
-        <p class="company">{{ item.school }}</p>
-        <p>{{ item.summary }}</p>
-      </li>
-    }
-  </ol>
+  <div class="edu-layout">
+    <ol class="timeline">
+      @for (item of profile.education; track item.school + item.period; let i = $index) {
+        <li class="timeline-item" appReveal [revealDelay]="i * 100">
+          <p class="period">{{ item.period }}</p>
+          <h3>{{ item.credential }}</h3>
+          <p class="company">{{ item.school }}</p>
+          @for (paragraph of item.summary.split('\n\n'); track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+        </li>
+      }
+    </ol>
+
+    <figure class="portrait" appReveal [revealDelay]="100">
+      <img
+        [src]="profile.educationPhoto"
+        [alt]="'Graduation day photo of ' + profile.name + ' in a black gown and red stole'"
+        width="800"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{{ profile.educationPhotoCaption }}</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="section" id="skills" appReveal>

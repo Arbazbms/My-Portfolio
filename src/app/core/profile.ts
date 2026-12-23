@@ -141,13 +141,30 @@ export const profile = {
         'Implemented features to calculate Financial Independence (FI) years, helping users estimate the time needed to achieve retirement readiness based on personalized financial data.',
       ],
     },
+    {
+      role: 'Backend Developer',
+      company: 'Olcademy (Startup)',
+      period: 'July 2020 — October 2020',
+      summary:
+        'Contributed to a startup during the third year of engineering, developing RESTful APIs using Node.js and Express.js, with MongoDB and MySQL for database management.',
+      highlights: [
+        'Collaborated on translating requirements into technical solutions and maintained comprehensive documentation covering business requirements, API specifications, and code implementation.',
+      ],
+    },
   ] satisfies Experience[],
+  educationPhoto: '/graduation.jpg',
+  educationPhotoCaption: 'Graduation Day · 15 July 2023',
   education: [
     {
-      school: 'Your University',
+      school: 'B.M.S. College of Engineering, Bengaluru',
       credential: 'B.E. / B.Tech in Computer Science',
-      period: '2017 — 2021',
-      summary: 'Core CS coursework with a focus on software engineering, data structures, and building real projects.',
+      period: 'Batch of 2022',
+      // Blank lines (\n\n) split the text into separate paragraphs on the page.
+      summary:
+        'A chapter filled with classroom adventures, lab experiments, assignment marathons, last-minute submissions, and deadlines that always seemed closer than expected. 😅\n\n' +
+        'Between lectures, group projects, endless debugging, and those “let’s figure this out somehow” moments, I learned to think logically, solve problems, experiment with ideas, and turn concepts into working solutions.\n\n' +
+        'Some lessons came from textbooks, some from projects, and a few from errors that took way too long to fix. 😂 But every challenge, collaboration, and little win made the experience worthwhile.\n\n' +
+        'A little knowledge, a lot of memories, and countless Ctrl + S moments. 💻',
     },
   ] satisfies Education[],
 } as const;

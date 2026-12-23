@@ -409,10 +409,6 @@ code {
 }
 
 .tagline {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.7rem;
   padding: 1rem 1.05rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -423,19 +419,6 @@ code {
 
 .tagline:hover {
   border-color: var(--accent);
-}
-
-.tagline-num {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 600;
 }
 
 .eyebrow {
@@ -542,6 +525,25 @@ code {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+}
+
+.portrait figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 2.2rem 1rem 0.9rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.edu-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  gap: 2.4rem;
+  align-items: center;
 }
 
 .about-copy .section-heading h2 {
@@ -1061,7 +1063,8 @@ textarea:focus,
   }
 
   .contact-form,
-  .contact-layout {
+  .contact-layout,
+  .edu-layout {
     grid-template-columns: 1fr;
   }
 }

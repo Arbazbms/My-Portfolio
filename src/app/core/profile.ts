@@ -152,7 +152,7 @@ export const profile = {
       ],
     },
   ] satisfies Experience[],
-  educationPhoto: '/graduation.jpg',
+  educationPhoto: 'graduation.jpg',
   educationPhotoCaption: 'Convocation Day',
   education: [
     {

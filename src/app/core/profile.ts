@@ -153,7 +153,7 @@ export const profile = {
     },
   ] satisfies Experience[],
   educationPhoto: '/graduation.jpg',
-  educationPhotoCaption: 'Graduation Day · 15 July 2023',
+  educationPhotoCaption: 'Convocation Day',
   education: [
     {
       school: 'B.M.S. College of Engineering, Bengaluru',
